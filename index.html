@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanSheet Studio — Excel &amp; Google Sheets Cleanup &amp; Dashboards</title>
+  <meta name="description" content="Turn messy Excel and Google Sheets exports into clean, accurate, automated dashboards. Flat pricing starting at $25 for US small businesses." />
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #10233F;
+      --teal: #0F766E;
+      --teal-bright: #14B8A6;
+      --teal-soft: #E6F4F1;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* NAV */
+    header {
+      background: rgba(16, 35, 63, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.3px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--teal-bright), var(--teal));
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal-bright), var(--teal));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.16); }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-sm { padding: 8px 16px; font-size: 13.5px; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 62%, #0F4C4C 100%);
+      color: #fff;
+      padding: 72px 0 66px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.18);
+      border: 1px solid rgba(94, 234, 212, 0.42);
+      color: #99F6E4;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: #CBD5E1;
+      font-size: 17px;
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: #E2E8F0;
+    }
+    .trust-row span::before {
+      content: "✓ ";
+      color: #5EEAD4;
+      font-weight: 900;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-stat-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #99F6E4;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .metric-box {
+      background: rgba(255,255,255,0.96);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 14px;
+    }
+    .metric-box .num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .metric-box.teal .num { color: var(--teal); }
+    .metric-box.red .num { color: var(--red); }
+    .metric-box .lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .hero-card-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #CBD5E1;
+    }
+
+    /* SECTIONS */
+    section { padding: 66px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 31px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 16px; }
+
+    /* PROOF */
+    .proof-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .proof-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .proof-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 6px 4px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* SERVICES GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      font-size: 17px;
+      color: var(--navy-dark);
+      margin-bottom: 7px;
+    }
+    .card p { font-size: 14.5px; color: var(--muted); }
+
+    /* PRICING */
+    .pricing-bg { background: #F1F5F9; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .price-card.featured {
+      border: 2px solid var(--teal);
+      box-shadow: 0 16px 34px rgba(15, 118, 110, 0.14);
+    }
+    .popular-pill {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .tier-name { font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--teal); letter-spacing: 0.6px; }
+    .price { font-size: 40px; font-weight: 800; color: var(--navy-dark); margin: 8px 0 4px; }
+    .price span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .turnaround { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .price-list { list-style: none; margin-bottom: 24px; flex: 1; }
+    .price-list li {
+      font-size: 14px;
+      color: #334155;
+      padding: 7px 0;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+    .price-list li::before { content: "✓ "; color: var(--teal); font-weight: 900; }
+
+    /* PROCESS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .step h3 { font-size: 17px; color: var(--navy-dark); margin-bottom: 6px; }
+    .step p { font-size: 14.5px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    summary {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--navy-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::after { content: "+"; font-size: 20px; color: var(--teal); font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 14.5px; color: var(--muted); }
+
+    /* CONTACT CTA */
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy) 65%, var(--teal));
+      color: #fff;
+      border-radius: 20px;
+      padding: 46px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cta-box h2 { color: #fff; margin-bottom: 10px; }
+    .cta-box p { color: #CBD5E1; max-width: 560px; margin: 0 auto 24px; font-size: 16px; }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .copy-feedback {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #99F6E4;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 28px 0 38px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .steps { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+      .nav { gap: 12px; }
+      .brand { font-size: 15.5px; gap: 8px; white-space: nowrap; }
+      .brand-mark { width: 30px; height: 30px; font-size: 14px; }
+      .nav-links { gap: 0; }
+      .nav-links a:not(.btn) { display: none; }
+      #nav-cta { padding: 8px 12px; font-size: 12.5px; white-space: nowrap; }
+      .hero { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">CS</span>
+        <span id="brand-name">CleanSheet Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#proof">Before &amp; After</a>
+        <a href="#services">What I Fix</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" id="nav-cta" href="#contact">Free 10-Row Sample</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Excel &amp; Google Sheets Cleanup for Small Businesses</div>
+          <h1>Stop trusting spreadsheets where the totals don&rsquo;t add up.</h1>
+          <p>
+            I turn messy Shopify, Etsy, Stripe, and manual sales exports into clean, audit-logged workbooks and automatic KPI dashboards—so you can trust your numbers in minutes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request Free 10-Row Cleanup</a>
+            <a class="btn btn-outline" href="#proof">See Before &amp; After Demo</a>
+          </div>
+          <div class="trust-row">
+            <span>Works in Excel &amp; Google Sheets</span>
+            <span>Zero fragile macros</span>
+            <span>Full duplicate audit log</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-stat-title">Demo Audit: Harbor &amp; Pine Goods (62 Rows)</div>
+          <div class="hero-metrics">
+            <div class="metric-box red">
+              <div class="num">$4,450.50</div>
+              <div class="lbl">Broken raw =SUM() total</div>
+            </div>
+            <div class="metric-box teal">
+              <div class="num">$5,750.30</div>
+              <div class="lbl">True verified revenue</div>
+            </div>
+            <div class="metric-box">
+              <div class="num">$2,180</div>
+              <div class="lbl">Hidden text $ recovered</div>
+            </div>
+            <div class="metric-box">
+              <div class="num">8</div>
+              <div class="lbl">Duplicates caught &amp; logged</div>
+            </div>
+          </div>
+          <div class="hero-card-note">
+            Fictional sample dataset created to demonstrate real cleanup accuracy &amp; dashboard design.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Portfolio Sample</div>
+          <h2>Before &amp; After: Real Formula-Driven Transformation</h2>
+          <p>Every number reconciles to the penny. Duplicates are moved to a separate Audit Log tab—nothing is ever silently deleted.</p>
+        </div>
+
+        <div class="proof-frame">
+          <img src="portfolio_before_after.png" alt="Before and after comparison showing messy raw Excel data transformed into a clean automated Executive Dashboard" />
+          <div class="proof-caption">
+            <span><strong>Included in this demo:</strong> Executive Dashboard &bull; Clean Sales Data (dropdowns &amp; filters) &bull; Duplicates Removed Log &bull; 30-second Monthly SOP</span>
+            <span>182 live formulas &bull; 0 errors &bull; Fictional demo business</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">What I Fix</div>
+          <h2>Common Spreadsheet Headaches, Solved Fast</h2>
+          <p>No bloated software subscriptions or confusing macros—just clean formulas you can actually maintain.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-badge">⧉</div>
+            <h3>Duplicate Removal + Audit Log</h3>
+            <p>Find and remove exact or near-duplicate orders across messy CSV imports while logging every removed row transparently.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">$</div>
+            <h3>Broken Totals &amp; Text Numbers</h3>
+            <p>Fix prices stored as text strings (like <code>"$48.00"</code>) that cause Excel&rsquo;s <code>=SUM()</code> to silently skip real revenue.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">📅</div>
+            <h3>Mixed Date Standardization</h3>
+            <p>Convert mixed date styles (<code>01/05/26</code>, <code>Jan 6</code>, <code>2026.01.02</code>) into true filterable dates that roll up monthly cleanly.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">Aa</div>
+            <h3>Spacing, Casing &amp; Categories</h3>
+            <p>Clean extra spaces, inconsistent capitalization, blank regions, and duplicate labels like <code>"kitchen"</code> vs <code>"Kitchen &amp; Dining"</code>.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">fx</div>
+            <h3>Formula Repairs</h3>
+            <p>Track down and fix <code>#REF!</code>, <code>#VALUE!</code>, <code>#DIV/0!</code>, and broken ranges across Excel and Google Sheets.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">📊</div>
+            <h3>Auto-Updating Dashboards</h3>
+            <p>Paste next month&rsquo;s rows and watch KPI cards, monthly revenue charts, category breakdowns, and unpaid statuses refresh automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing-bg">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Simple Flat Pricing</div>
+          <h2>Know the Exact Price Before You Start</h2>
+          <p>No hourly surprises. Preview the cleaned result before final delivery.</p>
+        </div>
+        <div class="grid-3">
+          <div class="price-card">
+            <div class="tier-name">Basic Cleanup</div>
+            <div class="price">$25 <span>flat</span></div>
+            <div class="turnaround">1&ndash;2 day turnaround &bull; Up to 500 rows</div>
+            <ul class="price-list">
+              <li>1 messy sheet cleaned &amp; standardized</li>
+              <li>Duplicate removal + Audit Log tab</li>
+              <li>Text currency &amp; mixed dates fixed</li>
+              <li>Broken formulas repaired</li>
+              <li>Excel (.xlsx) or Google Sheets</li>
+            </ul>
+            <a class="btn btn-navy" href="#contact">Start With Basic</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="popular-pill">Most Popular</div>
+            <div class="tier-name">Standard + Dashboard</div>
+            <div class="price">$55 <span>flat</span></div>
+            <div class="turnaround">2&ndash;3 day turnaround &bull; Up to 2,500 rows</div>
+            <ul class="price-list">
+              <li>Everything in Basic Cleanup</li>
+              <li>Dropdown menus &amp; AutoFilter setup</li>
+              <li>Color-coded Paid / Pending / Refund badges</li>
+              <li>1-page KPI Executive Dashboard + charts</li>
+              <li>1 revision included</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Get Standard Dashboard</a>
+          </div>
+
+          <div class="price-card">
+            <div class="tier-name">Premium Multi-Tab</div>
+            <div class="price">$95 <span>flat</span></div>
+            <div class="turnaround">3&ndash;5 day turnaround &bull; Custom row count</div>
+            <ul class="price-list">
+              <li>Combine multiple exports (Shopify, Etsy, Stripe)</li>
+              <li>Full automated Executive Dashboard</li>
+              <li>Custom profit/margin or fee calculators</li>
+              <li>Short monthly update SOP guide</li>
+              <li>2 revisions included</li>
+            </ul>
+            <a class="btn btn-navy" href="#contact">Ask About Premium</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">How It Works</div>
+          <h2>Zero-Risk 3-Step Workflow</h2>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Share a Quick Screenshot or Sample</h3>
+            <p>Email a screenshot or 10&ndash;15 anonymized rows showing what&rsquo;s messy. I&rsquo;ll confirm the exact flat price and turnaround.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Review Your Free Sample First</h3>
+            <p>Want proof on your own data? I&rsquo;ll clean 10 sample rows first so you can check the formatting and accuracy before committing.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Approve &amp; Receive Your File</h3>
+            <p>Preview screenshots/view-only link first, then receive the clean, unlocked Excel or Google Sheets workbook ready to use.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">FAQ</div>
+          <h2>Quick Answers</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Will the finished file work in both Microsoft Excel and Google Sheets?</summary>
+            <p>Yes. I build with classic, universally supported formulas (<code>SUMIFS</code>, <code>COUNTIFS</code>, <code>IFERROR</code>, <code>SUBTOTAL</code>, <code>TEXT</code>) with zero fragile macros, so everything works smoothly on both platforms.</p>
+          </details>
+          <details>
+            <summary>Is my business data kept private?</summary>
+            <p>Yes—100%. You can remove customer names, emails, or sensitive fields before sending. Client files are never shared publicly or reused in portfolios.</p>
+          </details>
+          <details>
+            <summary>Is Harbor &amp; Pine Goods a real client?</summary>
+            <p>No—it is a fictional demo store built specifically to show how messy sales exports are cleaned, audited, and turned into live dashboards without sharing any real customer data.</p>
+          </details>
+          <details>
+            <summary>How do payments work?</summary>
+            <p>You can order safely through Fiverr (for built-in buyer escrow protection) or pay directly via an agreed invoice/transfer method after previewing the completed work.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="padding-top: 16px;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Have a messy spreadsheet slowing you down?</h2>
+          <p>Send a quick description or 10-row sample—no pressure and no payment until you see the plan and flat quote.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" id="email-link" href="mailto:youremail@example.com?subject=Excel%20Cleanup%20%2F%20Free%2010-Row%20Sample">Email for Free Sample</a>
+            <button class="btn btn-outline" type="button" id="copy-email-btn">Copy Email Address</button>
+            <a class="btn btn-outline" id="fiverr-link" href="#" style="display:none;">Order Safely on Fiverr</a>
+          </div>
+          <div class="copy-feedback" id="copy-feedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong id="footer-brand">CleanSheet Studio</strong> &bull; Excel &amp; Google Sheets Cleanup &amp; Dashboards &bull; Zero Macros &bull; Privacy-First
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // EASY 10-SECOND SETUP — Edit ONLY these 4 lines before publishing!
+    // =========================================================================
+    const CONFIG = {
+      brandName: "CleanSheet Studio",
+      contactEmail: "faizan7535@gmail.com",  // <-- Connected Gmail
+      fiverrUrl: "",                         // <-- Optional: paste your Fiverr gig URL to show the Fiverr button
+      emailSubject: "Excel Cleanup / Free 10-Row Sample"
+    };
+
+    document.getElementById("brand-name").textContent = CONFIG.brandName;
+    document.getElementById("footer-brand").textContent = CONFIG.brandName;
+
+    const emailLink = document.getElementById("email-link");
+    emailLink.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(CONFIG.emailSubject)}`;
+    emailLink.textContent = `Email ${CONFIG.contactEmail}`;
+
+    const copyBtn = document.getElementById("copy-email-btn");
+    const feedback = document.getElementById("copy-feedback");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CONFIG.contactEmail);
+        feedback.textContent = `Copied ${CONFIG.contactEmail} to clipboard!`;
+      } catch {
+        feedback.textContent = `Email: ${CONFIG.contactEmail}`;
+      }
+      setTimeout(() => { feedback.textContent = ""; }, 3500);
+    });
+
+    if (CONFIG.fiverrUrl && CONFIG.fiverrUrl.startsWith("http")) {
+      const fiverrBtn = document.getElementById("fiverr-link");
+      fiverrBtn.href = CONFIG.fiverrUrl;
+      fiverrBtn.target = "_blank";
+      fiverrBtn.rel = "noopener noreferrer";
+      fiverrBtn.style.display = "inline-flex";
+    }
+  </script>
+</body>
+</html>
